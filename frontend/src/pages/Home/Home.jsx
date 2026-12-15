@@ -507,11 +507,29 @@ function Home() {
         <section className="centers-section">
           <h2>Service Centers</h2>
 
-          {loading && (
-            <p>Loading service centers...</p>
-          )}
+          {(loading || error) && (
+            <div
+              className="centers-skeleton-grid"
+              aria-label="Loading service centers"
+            >
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  className="center-card center-card-skeleton"
+                  key={`center-skeleton-${index}`}
+                  aria-hidden="true"
+                >
+                  <div className="skeleton-header">
+                    <span className="skeleton-line skeleton-title" />
+                    <span className="skeleton-line skeleton-status" />
+                  </div>
 
-          {error && <p>{error}</p>}
+                  <span className="skeleton-line skeleton-location" />
+                  <span className="skeleton-line skeleton-location-short" />
+                  <span className="skeleton-button" />
+                </div>
+              ))}
+            </div>
+          )}
 
           {!loading && !error && (
             <>
